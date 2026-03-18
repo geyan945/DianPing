@@ -1,0 +1,63 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: hm-dianping-enhanced
+  datasource:
+    url: jdbc:mysql://localhost:3406/hm_dianping?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 16379
+      password: 123456
+      timeout: 3000ms
+      repositories:
+        enabled: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        default-requeue-rejected: false
+        prefetch: 50
+        retry:
+          enabled: true
+          initial-interval: 1000
+          max-interval: 10000
+          multiplier: 2
+          max-attempts: 3
+
+jwt:
+  secret: hm-dianping-enhanced-jwt-secret-key-2026-03-18
+  expire-seconds: 86400
+
+hm:
+  cache:
+    shop-ttl-minutes: 30
+    shop-random-ttl-max-minutes: 5
+    shop-logical-expire-minutes: 30
+    hot-shop-ids: 1,2,3
+    null-ttl-minutes: 2
+    lock-ttl-seconds: 10
+  elasticsearch:
+    enabled: true
+    base-url: http://localhost:19200
+    shop-index: dp_shop
